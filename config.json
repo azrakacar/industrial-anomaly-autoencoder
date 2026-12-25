@@ -1,0 +1,108 @@
+{
+  "project": "Endüstriyel Anomali Tespit Sistemi (Autoencoder)",
+  "selected_model": "Model C (Huber)",
+  "loss_function": "Huber(delta=1.0)",
+  "huber_delta": 1.0,
+  "selection_criterion": "En düşük doğrulama kümesi ortak MSE yeniden oluşturma hatası (Val_MSE_Common)",
+  "reconstruction_error_metric": "per_sample_mse",
+  "threshold_percentile": 95.0,
+  "threshold": 0.04074529558420181,
+  "feature_columns": [
+    "Temperature",
+    "Vibration",
+    "Pressure",
+    "Motor_RPM",
+    "Current",
+    "Working_Hours"
+  ],
+  "excluded_columns": [
+    "Record_ID",
+    "Machine_ID",
+    "Is_Anomaly",
+    "Maintenance_Note",
+    "Archived_Task"
+  ],
+  "normal_ranges": {
+    "Temperature": [
+      35.0,
+      65.0
+    ],
+    "Vibration": [
+      0.1,
+      1.5
+    ],
+    "Pressure": [
+      2.0,
+      5.0
+    ],
+    "Motor_RPM": [
+      1000.0,
+      1800.0
+    ],
+    "Current": [
+      5.0,
+      15.0
+    ],
+    "Working_Hours": [
+      1.0,
+      24.0
+    ]
+  },
+  "architecture": {
+    "input_dim": 6,
+    "encoder_layers": [
+      64,
+      32,
+      16
+    ],
+    "bottleneck_dim": 3,
+    "decoder_layers": [
+      16,
+      32,
+      64
+    ],
+    "output_dim": 6,
+    "hidden_activation": "relu",
+    "bottleneck_activation": "linear",
+    "output_activation": "linear",
+    "total_parameters": 6217
+  },
+  "training": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "epochs": 20,
+    "batch_size": 32,
+    "seed": 42,
+    "steps_per_epoch": 33,
+    "iterations_per_model": 660,
+    "total_iterations_three_models": 1980
+  },
+  "data_split": {
+    "total_records": 1650,
+    "normal_records": 1500,
+    "anomaly_records": 150,
+    "train_normal": 1050,
+    "val_normal": 150,
+    "test_total": 450,
+    "test_normal": 300,
+    "test_anomaly": 150
+  },
+  "best_model_metrics": {
+    "val_mse_common": 0.016207,
+    "val_mae_common": 0.099195,
+    "test_mse_common": 1.340551,
+    "test_mae_common": 0.616276,
+    "accuracy": 0.966667,
+    "precision": 0.909091,
+    "recall": 1.0,
+    "f1_score": 0.952381
+  },
+  "artifacts": {
+    "model_file": "anomaly_model.keras",
+    "scaler_file": "scaler.joblib",
+    "config_file": "config.json",
+    "results_file": "results.csv",
+    "dataset_file": "factory_dataset.csv"
+  },
+  "saved_at": "2026-12-25T20:53:22"
+}

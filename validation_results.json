@@ -1,0 +1,236 @@
+[
+  {
+    "case": "1. Normal çalışma değerleri",
+    "expected": "NORMAL",
+    "actual": "NORMAL",
+    "passed": true,
+    "result": {
+      "status": "OK",
+      "is_valid": true,
+      "errors": [],
+      "prediction": "NORMAL",
+      "is_anomaly": false,
+      "reconstruction_error": 0.0006143302307464182,
+      "threshold": 0.04074529558420181,
+      "error_ratio": 0.015077329098690175,
+      "used_features": [
+        "Temperature",
+        "Vibration",
+        "Pressure",
+        "Motor_RPM",
+        "Current",
+        "Working_Hours"
+      ],
+      "model_name": "Model C (Huber)"
+    }
+  },
+  {
+    "case": "2. Aşırı sıcaklık",
+    "expected": "ANOMALI",
+    "actual": "ANOMALI",
+    "passed": true,
+    "result": {
+      "status": "OK",
+      "is_valid": true,
+      "errors": [],
+      "prediction": "ANOMALI",
+      "is_anomaly": true,
+      "reconstruction_error": 7.605929851531982,
+      "threshold": 0.04074529558420181,
+      "error_ratio": 186.67013559428028,
+      "used_features": [
+        "Temperature",
+        "Vibration",
+        "Pressure",
+        "Motor_RPM",
+        "Current",
+        "Working_Hours"
+      ],
+      "model_name": "Model C (Huber)"
+    }
+  },
+  {
+    "case": "3. Yüksek titreşim",
+    "expected": "ANOMALI",
+    "actual": "ANOMALI",
+    "passed": true,
+    "result": {
+      "status": "OK",
+      "is_valid": true,
+      "errors": [],
+      "prediction": "ANOMALI",
+      "is_anomaly": true,
+      "reconstruction_error": 3.7262814044952393,
+      "threshold": 0.04074529558420181,
+      "error_ratio": 91.45304632272766,
+      "used_features": [
+        "Temperature",
+        "Vibration",
+        "Pressure",
+        "Motor_RPM",
+        "Current",
+        "Working_Hours"
+      ],
+      "model_name": "Model C (Huber)"
+    }
+  },
+  {
+    "case": "4. Negatif motor devri",
+    "expected": "INVALID_INPUT",
+    "actual": "INVALID_INPUT",
+    "passed": true,
+    "result": {
+      "status": "INVALID_INPUT",
+      "is_valid": false,
+      "errors": [
+        "Fiziksel olarak geçersiz değer: 'Motor_RPM' negatif olamaz (-500.0)."
+      ],
+      "prediction": null,
+      "is_anomaly": null,
+      "reconstruction_error": null,
+      "threshold": 0.04074529558420181,
+      "error_ratio": null,
+      "used_features": [
+        "Temperature",
+        "Vibration",
+        "Pressure",
+        "Motor_RPM",
+        "Current",
+        "Working_Hours"
+      ],
+      "model_name": "Model C (Huber)"
+    }
+  },
+  {
+    "case": "5. Eksik sensör bilgisi",
+    "expected": "INVALID_INPUT",
+    "actual": "INVALID_INPUT",
+    "passed": true,
+    "result": {
+      "status": "INVALID_INPUT",
+      "is_valid": false,
+      "errors": [
+        "Eksik sensör alanı: 'Pressure' bilgisi girilmedi."
+      ],
+      "prediction": null,
+      "is_anomaly": null,
+      "reconstruction_error": null,
+      "threshold": 0.04074529558420181,
+      "error_ratio": null,
+      "used_features": [
+        "Temperature",
+        "Vibration",
+        "Pressure",
+        "Motor_RPM",
+        "Current",
+        "Working_Hours"
+      ],
+      "model_name": "Model C (Huber)"
+    }
+  },
+  {
+    "case": "6. Sayısal sensör alanına metin girilmesi",
+    "expected": "INVALID_INPUT",
+    "actual": "INVALID_INPUT",
+    "passed": true,
+    "result": {
+      "status": "INVALID_INPUT",
+      "is_valid": false,
+      "errors": [
+        "Geçersiz sayısal değer: 'Temperature' alanına metin veya sayısal olmayan değer girildi ('yuksek_sicaklik')."
+      ],
+      "prediction": null,
+      "is_anomaly": null,
+      "reconstruction_error": null,
+      "threshold": 0.04074529558420181,
+      "error_ratio": null,
+      "used_features": [
+        "Temperature",
+        "Vibration",
+        "Pressure",
+        "Motor_RPM",
+        "Current",
+        "Working_Hours"
+      ],
+      "model_name": "Model C (Huber)"
+    }
+  },
+  {
+    "case": "7. Sensör değerlerinin tamamının sıfır olması",
+    "expected": "INVALID_INPUT",
+    "actual": "INVALID_INPUT",
+    "passed": true,
+    "result": {
+      "status": "INVALID_INPUT",
+      "is_valid": false,
+      "errors": [
+        "Tüm sensör değerleri sıfır (0.0) girildi. Bu durum sensör bağlantı kopukluğu, ölçüm hatası veya kapalı makineyi işaret eder."
+      ],
+      "prediction": null,
+      "is_anomaly": null,
+      "reconstruction_error": null,
+      "threshold": 0.04074529558420181,
+      "error_ratio": null,
+      "used_features": [
+        "Temperature",
+        "Vibration",
+        "Pressure",
+        "Motor_RPM",
+        "Current",
+        "Working_Hours"
+      ],
+      "model_name": "Model C (Huber)"
+    },
+    "raw_model_if_unfiltered": {
+      "prediction": "ANOMALI",
+      "reconstruction_error": 2.319729804992676,
+      "error_ratio": 56.932457397415604
+    }
+  },
+  {
+    "case": "8. Aynı sensör değerleri, farklı bakım/arşiv kayıtlarına sahip iki makine",
+    "expected": "IDENTICAL_PREDICTION",
+    "actual": "IDENTICAL_PREDICTION",
+    "passed": true,
+    "machine_a": {
+      "status": "OK",
+      "is_valid": true,
+      "errors": [],
+      "prediction": "NORMAL",
+      "is_anomaly": false,
+      "reconstruction_error": 0.004746684338897467,
+      "threshold": 0.04074529558420181,
+      "error_ratio": 0.11649650029138334,
+      "used_features": [
+        "Temperature",
+        "Vibration",
+        "Pressure",
+        "Motor_RPM",
+        "Current",
+        "Working_Hours"
+      ],
+      "model_name": "Model C (Huber)"
+    },
+    "machine_b": {
+      "status": "OK",
+      "is_valid": true,
+      "errors": [],
+      "prediction": "NORMAL",
+      "is_anomaly": false,
+      "reconstruction_error": 0.004746684338897467,
+      "threshold": 0.04074529558420181,
+      "error_ratio": 0.11649650029138334,
+      "used_features": [
+        "Temperature",
+        "Vibration",
+        "Pressure",
+        "Motor_RPM",
+        "Current",
+        "Working_Hours"
+      ],
+      "model_name": "Model C (Huber)"
+    },
+    "mse_difference": 0.0,
+    "explanation": "Farklılık yoktur; Maintenance_Note ve Archived_Task metin alanları ile kimlik sütunları ön işleme sırasında çıkarıldığı için her iki makineye özdeş sayısal vektör girer ve özdeş yeniden oluşturma hatası üretilir."
+  }
+]
